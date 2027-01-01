@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: djangocms-link
-  version: "5.2.0"
+  version: "5.2.1"
 
 package:
   name: ${{ name|lower }}
@@ -11,10 +11,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/d/djangocms-link/djangocms_link-${{ version }}.tar.gz
-  sha256: a1b91ab2dfd30512601e3297e5882728860ec44be35c807edc72d8944e279148
+  sha256: abc0c50de078a045f52a92ff5f56a92232983bbe5fa479604a9bd1a697101b0e
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -26,9 +26,8 @@ requirements:
     - pip
   run:
     - python >=${{ python_min }}
-    - django-cms >=3.7,!=4.1,!=4.1.1,!=4.1.2
+    - django-cms !=4.1,!=4.1.1,!=4.1.2,>=3.7
     - djangocms-attributes-field >=1
-
 tests:
   - python:
       imports:
